@@ -1,0 +1,15 @@
+[Unit]
+Description=ScanDomus Streamlit Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/ScanDomus_v2-pi
+ExecStart=/home/pi/ScanDomus_v2-pi/.venv/bin/streamlit run /home/pi/ScanDomus_v2-pi/Scandomus.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
